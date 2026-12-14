@@ -1,0 +1,3 @@
+# Technology baseline
+Current: Java 21, Spring Boot 3.5.8 baseline (inspect actual POM), Maven, PostgreSQL 16, Flyway, JPA/Hibernate, Actuator, Docker Compose. Part 2: Lombok, Jakarta Validation, JUnit 5, Mockito, Testcontainers, ArchUnit, JaCoCo, Springdoc OpenAPI. Use compatible managed versions; no arbitrary upgrades.
+Future: Spring AI, OpenAI API, optional Ollama, pgvector, Kafka, Redis, MinIO, Keycloak, Spring Security, Spring Cloud Gateway, MCP, Next.js/TypeScript/Tailwind/shadcn, OpenTelemetry/Prometheus/Grafana/Jaeger, GitHub Actions, Kubernetes/Helm, optional SageMaker. Future dependencies must not be installed in Part 2.
