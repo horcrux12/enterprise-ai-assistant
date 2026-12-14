@@ -1,18 +1,36 @@
 services:
-  postgres:
-    image: postgres:16
-    environment:
-      POSTGRES_DB: customer_db
-      POSTGRES_USER: customer_app
-      POSTGRES_PASSWORD: ${CUSTOMER_DB_PASSWORD:?Set CUSTOMER_DB_PASSWORD in .env}
+  # postgres:
+  #   image: postgres:16
+  #   environment:
+  #     POSTGRES_DB: customer_db
+  #     POSTGRES_USER: customer_app
+  #     POSTGRES_PASSWORD: ${CUSTOMER_DB_PASSWORD:?Set CUSTOMER_DB_PASSWORD in .env}
+  #   ports:
+  #     - '127.0.0.1:5432:5432'
+  #   volumes:
+  #     - customer-data:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ['CMD-SHELL', 'pg_isready -U customer_app -d customer_db']
+  #     interval: 5s
+  #     timeout: 3s
+  #     retries: 10
+  minio:
+    image: coollabsio/minio:RELEASE.2025-04-22T22-12-26Z
+    container_name: nexa-minio
+    restart: unless-stopped
+
+    command: server /data --console-address ":9001"
+
     ports:
-      - '127.0.0.1:5432:5432'
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+
     volumes:
-      - customer-data:/var/lib/postgresql/data
-    healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U customer_app -d customer_db']
-      interval: 5s
-      timeout: 3s
-      retries: 10
+      - minio_data:/data
 volumes:
-  customer-data:
+  # customer-data:
+  minio_data:
