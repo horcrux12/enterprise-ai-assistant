@@ -1,0 +1,20 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: ms-customer
+  datasource:
+    url: ${CUSTOMER_DB_URL:jdbc:postgresql://localhost:5432/customer_db}
+    username: ${CUSTOMER_DB_USER:customer_app}
+    password: ${CUSTOMER_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

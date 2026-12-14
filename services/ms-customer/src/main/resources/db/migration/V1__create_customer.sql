@@ -1,0 +1,7 @@
+CREATE TABLE customers (
+    id UUID PRIMARY KEY,
+    customer_number VARCHAR(32) NOT NULL UNIQUE,
+    full_name VARCHAR(150) NOT NULL,
+    status VARCHAR(16) NOT NULL CHECK (status IN ('ACTIVE','INACTIVE')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
