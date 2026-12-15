@@ -1,0 +1,1001 @@
+{
+  "schema_version": 3,
+  "phase_order": [
+    "01.1",
+    "01.2",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+  ],
+  "phases": [
+    {
+      "id": "01.1",
+      "title": "Foundation reconciliation",
+      "prerequisite": "None",
+      "specification": "docs/phases/PHASE_01_1/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_01_1/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_01_1/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_01_1/CHECKLIST.md",
+      "progress": "docs/phases/PHASE_01_1/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P01-01-01",
+          "path": "docs/phases/PHASE_01_1/tasks/P01-01-01.md",
+          "title": "Repository and build",
+          "effort": "Low"
+        },
+        {
+          "id": "P01-01-02",
+          "path": "docs/phases/PHASE_01_1/tasks/P01-01-02.md",
+          "title": "Local database and migrations",
+          "effort": "Medium"
+        },
+        {
+          "id": "P01-01-03",
+          "path": "docs/phases/PHASE_01_1/tasks/P01-01-03.md",
+          "title": "Foundation smoke and handoff",
+          "effort": "Low"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P01-01-01",
+            "P01-01-02"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P01-01-03"
+          ],
+          "gate": "G2"
+        }
+      ]
+    },
+    {
+      "id": "01.2",
+      "title": "Customer Clean Architecture",
+      "prerequisite": "01.1",
+      "specification": "docs/phases/PHASE_01_2/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_01_2/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_01_2/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_01_2/CHECKLIST.md",
+      "progress": "docs/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P01-02-01",
+          "path": "docs/tasks/P01-02-01.md",
+          "title": "Lombok and Maven",
+          "effort": "Low"
+        },
+        {
+          "id": "P01-02-02",
+          "path": "docs/tasks/P01-02-02.md",
+          "title": "Domain model",
+          "effort": "Low"
+        },
+        {
+          "id": "P01-02-03",
+          "path": "docs/tasks/P01-02-03.md",
+          "title": "Application ports and registration",
+          "effort": "Medium"
+        },
+        {
+          "id": "P01-02-04",
+          "path": "docs/tasks/P01-02-04.md",
+          "title": "JPA persistence adapter",
+          "effort": "Medium"
+        },
+        {
+          "id": "P01-02-05",
+          "path": "docs/tasks/P01-02-05.md",
+          "title": "Flyway and number generator",
+          "effort": "Medium"
+        },
+        {
+          "id": "P01-02-06",
+          "path": "docs/tasks/P01-02-06.md",
+          "title": "Transaction wiring",
+          "effort": "Medium"
+        },
+        {
+          "id": "P01-02-07",
+          "path": "docs/tasks/P01-02-07.md",
+          "title": "Registration API",
+          "effort": "Low"
+        },
+        {
+          "id": "P01-02-08",
+          "path": "docs/tasks/P01-02-08.md",
+          "title": "Remaining customer APIs",
+          "effort": "Medium"
+        },
+        {
+          "id": "P01-02-09",
+          "path": "docs/tasks/P01-02-09.md",
+          "title": "Optimistic locking",
+          "effort": "High"
+        },
+        {
+          "id": "P01-02-10",
+          "path": "docs/tasks/P01-02-10.md",
+          "title": "Global exception handling",
+          "effort": "Low"
+        },
+        {
+          "id": "P01-02-11",
+          "path": "docs/tasks/P01-02-11.md",
+          "title": "Integration and concurrency testing",
+          "effort": "Medium"
+        },
+        {
+          "id": "P01-02-12",
+          "path": "docs/tasks/P01-02-12.md",
+          "title": "ArchUnit and JaCoCo",
+          "effort": "Medium"
+        },
+        {
+          "id": "P01-02-13",
+          "path": "docs/tasks/P01-02-13.md",
+          "title": "Swagger and documentation",
+          "effort": "Low"
+        },
+        {
+          "id": "P01-02-14",
+          "path": "docs/tasks/P01-02-14.md",
+          "title": "Final architecture review",
+          "effort": "High"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P01-02-01",
+            "P01-02-02"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P01-02-03",
+            "P01-02-04",
+            "P01-02-05",
+            "P01-02-06"
+          ],
+          "gate": "G2"
+        },
+        {
+          "id": "B03",
+          "task_ids": [
+            "P01-02-07",
+            "P01-02-08",
+            "P01-02-09",
+            "P01-02-10"
+          ],
+          "gate": "G3"
+        },
+        {
+          "id": "B04",
+          "task_ids": [
+            "P01-02-11",
+            "P01-02-12",
+            "P01-02-13"
+          ],
+          "gate": "G4"
+        },
+        {
+          "id": "B05",
+          "task_ids": [
+            "P01-02-14"
+          ],
+          "gate": "G5"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Banking core services",
+      "prerequisite": "01.2",
+      "specification": "docs/phases/PHASE_02/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_02/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_02/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_02/CHECKLIST.md",
+      "progress": "docs/phases/PHASE_02/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P02-01",
+          "path": "docs/phases/PHASE_02/tasks/P02-01.md",
+          "title": "Service scaffold and isolated databases",
+          "effort": "Medium"
+        },
+        {
+          "id": "P02-02",
+          "path": "docs/phases/PHASE_02/tasks/P02-02.md",
+          "title": "Account domain and use cases",
+          "effort": "Medium"
+        },
+        {
+          "id": "P02-03",
+          "path": "docs/phases/PHASE_02/tasks/P02-03.md",
+          "title": "Account HTTP and customer client",
+          "effort": "Medium"
+        },
+        {
+          "id": "P02-04",
+          "path": "docs/phases/PHASE_02/tasks/P02-04.md",
+          "title": "Transaction query domain and storage",
+          "effort": "Medium"
+        },
+        {
+          "id": "P02-05",
+          "path": "docs/phases/PHASE_02/tasks/P02-05.md",
+          "title": "Transaction API and upstream resilience",
+          "effort": "Medium"
+        },
+        {
+          "id": "P02-06",
+          "path": "docs/phases/PHASE_02/tasks/P02-06.md",
+          "title": "Synthetic dataset generator",
+          "effort": "Medium"
+        },
+        {
+          "id": "P02-07",
+          "path": "docs/phases/PHASE_02/tasks/P02-07.md",
+          "title": "Core integration and documentation",
+          "effort": "High"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P02-01",
+            "P02-02"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P02-03",
+            "P02-04"
+          ],
+          "gate": "G2"
+        },
+        {
+          "id": "B03",
+          "task_ids": [
+            "P02-05",
+            "P02-06"
+          ],
+          "gate": "G3"
+        },
+        {
+          "id": "B04",
+          "task_ids": [
+            "P02-07"
+          ],
+          "gate": "G4"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Security and API Gateway",
+      "prerequisite": "02",
+      "specification": "docs/phases/PHASE_03/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_03/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_03/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_03/CHECKLIST.md",
+      "progress": "docs/phases/PHASE_03/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P03-01",
+          "path": "docs/phases/PHASE_03/tasks/P03-01.md",
+          "title": "Local identity foundation",
+          "effort": "Medium"
+        },
+        {
+          "id": "P03-02",
+          "path": "docs/phases/PHASE_03/tasks/P03-02.md",
+          "title": "Resource server authentication",
+          "effort": "Medium"
+        },
+        {
+          "id": "P03-03",
+          "path": "docs/phases/PHASE_03/tasks/P03-03.md",
+          "title": "Object authorization policy",
+          "effort": "High"
+        },
+        {
+          "id": "P03-04",
+          "path": "docs/phases/PHASE_03/tasks/P03-04.md",
+          "title": "Gateway routing and limits",
+          "effort": "Medium"
+        },
+        {
+          "id": "P03-05",
+          "path": "docs/phases/PHASE_03/tasks/P03-05.md",
+          "title": "Security integration gate",
+          "effort": "High"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P03-01",
+            "P03-02"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P03-03",
+            "P03-04"
+          ],
+          "gate": "G2"
+        },
+        {
+          "id": "B03",
+          "task_ids": [
+            "P03-05"
+          ],
+          "gate": "G3"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "LLM and Spring AI integration",
+      "prerequisite": "03",
+      "specification": "docs/phases/PHASE_04/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_04/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_04/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_04/CHECKLIST.md",
+      "progress": "docs/phases/PHASE_04/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P04-01",
+          "path": "docs/phases/PHASE_04/tasks/P04-01.md",
+          "title": "Assistant module and provider port",
+          "effort": "Medium"
+        },
+        {
+          "id": "P04-02",
+          "path": "docs/phases/PHASE_04/tasks/P04-02.md",
+          "title": "OpenAI and optional Ollama adapters",
+          "effort": "Medium"
+        },
+        {
+          "id": "P04-03",
+          "path": "docs/phases/PHASE_04/tasks/P04-03.md",
+          "title": "Conversation persistence and access",
+          "effort": "Medium"
+        },
+        {
+          "id": "P04-04",
+          "path": "docs/phases/PHASE_04/tasks/P04-04.md",
+          "title": "Chat and structured output",
+          "effort": "Medium"
+        },
+        {
+          "id": "P04-05",
+          "path": "docs/phases/PHASE_04/tasks/P04-05.md",
+          "title": "SSE streaming and cancellation",
+          "effort": "High"
+        },
+        {
+          "id": "P04-06",
+          "path": "docs/phases/PHASE_04/tasks/P04-06.md",
+          "title": "LLM integration gate",
+          "effort": "Medium"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P04-01",
+            "P04-02"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P04-03",
+            "P04-04",
+            "P04-05"
+          ],
+          "gate": "G2"
+        },
+        {
+          "id": "B03",
+          "task_ids": [
+            "P04-06"
+          ],
+          "gate": "G3"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "RAG and Vector Database",
+      "prerequisite": "04",
+      "specification": "docs/phases/PHASE_05/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_05/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_05/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_05/CHECKLIST.md",
+      "progress": "docs/phases/PHASE_05/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P05-01",
+          "path": "docs/phases/PHASE_05/tasks/P05-01.md",
+          "title": "pgvector schema and fixture corpus",
+          "effort": "Medium"
+        },
+        {
+          "id": "P05-02",
+          "path": "docs/phases/PHASE_05/tasks/P05-02.md",
+          "title": "Extraction/chunking and embedding port",
+          "effort": "Medium"
+        },
+        {
+          "id": "P05-03",
+          "path": "docs/phases/PHASE_05/tasks/P05-03.md",
+          "title": "Vector persistence and retrieval",
+          "effort": "Medium"
+        },
+        {
+          "id": "P05-04",
+          "path": "docs/phases/PHASE_05/tasks/P05-04.md",
+          "title": "RAG orchestration and citations",
+          "effort": "High"
+        },
+        {
+          "id": "P05-05",
+          "path": "docs/phases/PHASE_05/tasks/P05-05.md",
+          "title": "Retrieval evaluation and gate",
+          "effort": "Medium"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P05-01",
+            "P05-02"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P05-03",
+            "P05-04"
+          ],
+          "gate": "G2"
+        },
+        {
+          "id": "B03",
+          "task_ids": [
+            "P05-05"
+          ],
+          "gate": "G3"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Event-driven document ingestion",
+      "prerequisite": "05",
+      "specification": "docs/phases/PHASE_06/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_06/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_06/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_06/CHECKLIST.md",
+      "progress": "docs/phases/PHASE_06/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P06-01",
+          "path": "docs/phases/PHASE_06/tasks/P06-01.md",
+          "title": "Infrastructure and storage adapter",
+          "effort": "Medium"
+        },
+        {
+          "id": "P06-02",
+          "path": "docs/phases/PHASE_06/tasks/P06-02.md",
+          "title": "Document metadata, version and upload",
+          "effort": "Medium"
+        },
+        {
+          "id": "P06-03",
+          "path": "docs/phases/PHASE_06/tasks/P06-03.md",
+          "title": "Transactional outbox and publishing",
+          "effort": "High"
+        },
+        {
+          "id": "P06-04",
+          "path": "docs/phases/PHASE_06/tasks/P06-04.md",
+          "title": "Ingestion consumer and extraction",
+          "effort": "High"
+        },
+        {
+          "id": "P06-05",
+          "path": "docs/phases/PHASE_06/tasks/P06-05.md",
+          "title": "Status lifecycle, ACL and retry/DLQ",
+          "effort": "High"
+        },
+        {
+          "id": "P06-06",
+          "path": "docs/phases/PHASE_06/tasks/P06-06.md",
+          "title": "Ingestion integration gate",
+          "effort": "High"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P06-01",
+            "P06-02"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P06-03",
+            "P06-04",
+            "P06-05"
+          ],
+          "gate": "G2"
+        },
+        {
+          "id": "B03",
+          "task_ids": [
+            "P06-06"
+          ],
+          "gate": "G3"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "AI tool calling",
+      "prerequisite": "06",
+      "specification": "docs/phases/PHASE_07/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_07/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_07/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_07/CHECKLIST.md",
+      "progress": "docs/phases/PHASE_07/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P07-01",
+          "path": "docs/phases/PHASE_07/tasks/P07-01.md",
+          "title": "Tool schemas and execution port",
+          "effort": "Medium"
+        },
+        {
+          "id": "P07-02",
+          "path": "docs/phases/PHASE_07/tasks/P07-02.md",
+          "title": "Authorized banking tool adapters",
+          "effort": "Medium"
+        },
+        {
+          "id": "P07-03",
+          "path": "docs/phases/PHASE_07/tasks/P07-03.md",
+          "title": "Tool calling orchestration",
+          "effort": "High"
+        },
+        {
+          "id": "P07-04",
+          "path": "docs/phases/PHASE_07/tasks/P07-04.md",
+          "title": "Tool evidence and integration gate",
+          "effort": "Medium"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P07-01",
+            "P07-02",
+            "P07-03"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P07-04"
+          ],
+          "gate": "G2"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Model Context Protocol",
+      "prerequisite": "07",
+      "specification": "docs/phases/PHASE_08/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_08/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_08/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_08/CHECKLIST.md",
+      "progress": "docs/phases/PHASE_08/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P08-01",
+          "path": "docs/phases/PHASE_08/tasks/P08-01.md",
+          "title": "MCP compatibility and transport",
+          "effort": "Medium"
+        },
+        {
+          "id": "P08-02",
+          "path": "docs/phases/PHASE_08/tasks/P08-02.md",
+          "title": "MCP banking server tools",
+          "effort": "Medium"
+        },
+        {
+          "id": "P08-03",
+          "path": "docs/phases/PHASE_08/tasks/P08-03.md",
+          "title": "MCP authentication and delegation",
+          "effort": "High"
+        },
+        {
+          "id": "P08-04",
+          "path": "docs/phases/PHASE_08/tasks/P08-04.md",
+          "title": "MCP client selection and resilience",
+          "effort": "Medium"
+        },
+        {
+          "id": "P08-05",
+          "path": "docs/phases/PHASE_08/tasks/P08-05.md",
+          "title": "MCP end-to-end gate",
+          "effort": "High"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P08-01",
+            "P08-02"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P08-03",
+            "P08-04"
+          ],
+          "gate": "G2"
+        },
+        {
+          "id": "B03",
+          "task_ids": [
+            "P08-05"
+          ],
+          "gate": "G3"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "AI agent workflows and human approval",
+      "prerequisite": "08",
+      "specification": "docs/phases/PHASE_09/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_09/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_09/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_09/CHECKLIST.md",
+      "progress": "docs/phases/PHASE_09/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P09-01",
+          "path": "docs/phases/PHASE_09/tasks/P09-01.md",
+          "title": "Workflow domain and state machine",
+          "effort": "Medium"
+        },
+        {
+          "id": "P09-02",
+          "path": "docs/phases/PHASE_09/tasks/P09-02.md",
+          "title": "Workflow persistence and restart",
+          "effort": "High"
+        },
+        {
+          "id": "P09-03",
+          "path": "docs/phases/PHASE_09/tasks/P09-03.md",
+          "title": "Bounded agent orchestration",
+          "effort": "High"
+        },
+        {
+          "id": "P09-04",
+          "path": "docs/phases/PHASE_09/tasks/P09-04.md",
+          "title": "Approval and report APIs",
+          "effort": "Medium"
+        },
+        {
+          "id": "P09-05",
+          "path": "docs/phases/PHASE_09/tasks/P09-05.md",
+          "title": "Agent workflow gate",
+          "effort": "High"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P09-01",
+            "P09-02"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P09-03",
+            "P09-04"
+          ],
+          "gate": "G2"
+        },
+        {
+          "id": "B03",
+          "task_ids": [
+            "P09-05"
+          ],
+          "gate": "G3"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Frontend development",
+      "prerequisite": "09",
+      "specification": "docs/phases/PHASE_10/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_10/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_10/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_10/CHECKLIST.md",
+      "progress": "docs/phases/PHASE_10/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P10-01",
+          "path": "docs/phases/PHASE_10/tasks/P10-01.md",
+          "title": "Portal foundation and UI system",
+          "effort": "Medium"
+        },
+        {
+          "id": "P10-02",
+          "path": "docs/phases/PHASE_10/tasks/P10-02.md",
+          "title": "OIDC BFF and route protection",
+          "effort": "High"
+        },
+        {
+          "id": "P10-03",
+          "path": "docs/phases/PHASE_10/tasks/P10-03.md",
+          "title": "Banking dashboard and customer views",
+          "effort": "Medium"
+        },
+        {
+          "id": "P10-04",
+          "path": "docs/phases/PHASE_10/tasks/P10-04.md",
+          "title": "AI chat and streaming UI",
+          "effort": "Medium"
+        },
+        {
+          "id": "P10-05",
+          "path": "docs/phases/PHASE_10/tasks/P10-05.md",
+          "title": "Documents and workflow review",
+          "effort": "Medium"
+        },
+        {
+          "id": "P10-06",
+          "path": "docs/phases/PHASE_10/tasks/P10-06.md",
+          "title": "UX and portal gate",
+          "effort": "Medium"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P10-01",
+            "P10-02"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P10-03",
+            "P10-04",
+            "P10-05"
+          ],
+          "gate": "G2"
+        },
+        {
+          "id": "B03",
+          "task_ids": [
+            "P10-06"
+          ],
+          "gate": "G3"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Production readiness",
+      "prerequisite": "10",
+      "specification": "docs/phases/PHASE_11/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_11/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_11/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_11/CHECKLIST.md",
+      "progress": "docs/phases/PHASE_11/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P11-01",
+          "path": "docs/phases/PHASE_11/tasks/P11-01.md",
+          "title": "Audit service and contracts",
+          "effort": "Medium"
+        },
+        {
+          "id": "P11-02",
+          "path": "docs/phases/PHASE_11/tasks/P11-02.md",
+          "title": "Reliable audit integration",
+          "effort": "High"
+        },
+        {
+          "id": "P11-03",
+          "path": "docs/phases/PHASE_11/tasks/P11-03.md",
+          "title": "Metrics, tracing and dashboards",
+          "effort": "Medium"
+        },
+        {
+          "id": "P11-04",
+          "path": "docs/phases/PHASE_11/tasks/P11-04.md",
+          "title": "Resilience and caching",
+          "effort": "High"
+        },
+        {
+          "id": "P11-05",
+          "path": "docs/phases/PHASE_11/tasks/P11-05.md",
+          "title": "Security hardening and dependency review",
+          "effort": "High"
+        },
+        {
+          "id": "P11-06",
+          "path": "docs/phases/PHASE_11/tasks/P11-06.md",
+          "title": "AI evaluation and load testing",
+          "effort": "High"
+        },
+        {
+          "id": "P11-07",
+          "path": "docs/phases/PHASE_11/tasks/P11-07.md",
+          "title": "Production-readiness gate",
+          "effort": "High"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P11-01",
+            "P11-02"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P11-03",
+            "P11-04"
+          ],
+          "gate": "G2"
+        },
+        {
+          "id": "B03",
+          "task_ids": [
+            "P11-05",
+            "P11-06"
+          ],
+          "gate": "G3"
+        },
+        {
+          "id": "B04",
+          "task_ids": [
+            "P11-07"
+          ],
+          "gate": "G4"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Deployment and portfolio",
+      "prerequisite": "11",
+      "specification": "docs/phases/PHASE_12/SPECIFICATION.md",
+      "plan": "docs/phases/PHASE_12/EXECUTION_PLAN.md",
+      "quality_gates": "docs/phases/PHASE_12/QUALITY_GATES.md",
+      "checklist": "docs/phases/PHASE_12/CHECKLIST.md",
+      "progress": "docs/phases/PHASE_12/PROGRESS.md",
+      "tasks": [
+        {
+          "id": "P12-01",
+          "path": "docs/phases/PHASE_12/tasks/P12-01.md",
+          "title": "Container packaging",
+          "effort": "Medium"
+        },
+        {
+          "id": "P12-02",
+          "path": "docs/phases/PHASE_12/tasks/P12-02.md",
+          "title": "Helm and environment configuration",
+          "effort": "Medium"
+        },
+        {
+          "id": "P12-03",
+          "path": "docs/phases/PHASE_12/tasks/P12-03.md",
+          "title": "Local Kubernetes deployment",
+          "effort": "High"
+        },
+        {
+          "id": "P12-04",
+          "path": "docs/phases/PHASE_12/tasks/P12-04.md",
+          "title": "CI/CD pipeline",
+          "effort": "Medium"
+        },
+        {
+          "id": "P12-05",
+          "path": "docs/phases/PHASE_12/tasks/P12-05.md",
+          "title": "SageMaker extension and cost boundary",
+          "effort": "Medium"
+        },
+        {
+          "id": "P12-06",
+          "path": "docs/phases/PHASE_12/tasks/P12-06.md",
+          "title": "Portfolio and final project gate",
+          "effort": "High"
+        }
+      ],
+      "batches": [
+        {
+          "id": "B01",
+          "task_ids": [
+            "P12-01",
+            "P12-02"
+          ],
+          "gate": "G1"
+        },
+        {
+          "id": "B02",
+          "task_ids": [
+            "P12-03",
+            "P12-04",
+            "P12-05"
+          ],
+          "gate": "G2"
+        },
+        {
+          "id": "B03",
+          "task_ids": [
+            "P12-06"
+          ],
+          "gate": "G3"
+        }
+      ]
+    }
+  ]
+}

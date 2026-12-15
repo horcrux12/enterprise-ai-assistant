@@ -15,4 +15,4 @@
 | 11 | Security, observability, load tests, AI evaluation | Planned |
 | 12 | Kubernetes, Helm, CI/CD, SageMaker exploration | Planned |
 
-Complete phase gates before expanding scope. Phase 01.2 tasks are indexed in PROGRESS.md.
+Complete phase gates before expanding scope. All roadmap units have executable task plans and checklists; see docs/execution/PHASE_INDEX.md. Status here is baseline planning context; actual phase verification in docs/PROGRESS.md.

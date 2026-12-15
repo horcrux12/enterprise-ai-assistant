@@ -1,0 +1,18 @@
+# Phase index
+Canonical roadmap IDs: 01.1, 01.2, 02–12. There is no 01.3. Read only the current phase documents; JSON registry contains exact task paths, prerequisites and batch definitions for automated lookup.
+
+| Phase | Prerequisite | Tasks | Spec | Plan | Checklist | Progress |
+|---|---|---:|---|---|---|---|
+| 01.1 — Foundation reconciliation | None | 3 | [01.1 spec](../../docs/phases/PHASE_01_1/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_01_1/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_01_1/CHECKLIST.md) | [Progress](../../docs/phases/PHASE_01_1/PROGRESS.md) |
+| 01.2 — Customer Clean Architecture | 01.1 | 14 | [01.2 spec](../../docs/phases/PHASE_01_2/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_01_2/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_01_2/CHECKLIST.md) | [Progress](../../docs/PROGRESS.md) |
+| 02 — Banking core services | 01.2 | 7 | [02 spec](../../docs/phases/PHASE_02/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_02/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_02/CHECKLIST.md) | [Progress](../../docs/phases/PHASE_02/PROGRESS.md) |
+| 03 — Security and API Gateway | 02 | 5 | [03 spec](../../docs/phases/PHASE_03/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_03/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_03/CHECKLIST.md) | [Progress](../../docs/phases/PHASE_03/PROGRESS.md) |
+| 04 — LLM and Spring AI integration | 03 | 6 | [04 spec](../../docs/phases/PHASE_04/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_04/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_04/CHECKLIST.md) | [Progress](../../docs/phases/PHASE_04/PROGRESS.md) |
+| 05 — RAG and Vector Database | 04 | 5 | [05 spec](../../docs/phases/PHASE_05/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_05/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_05/CHECKLIST.md) | [Progress](../../docs/phases/PHASE_05/PROGRESS.md) |
+| 06 — Event-driven document ingestion | 05 | 6 | [06 spec](../../docs/phases/PHASE_06/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_06/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_06/CHECKLIST.md) | [Progress](../../docs/phases/PHASE_06/PROGRESS.md) |
+| 07 — AI tool calling | 06 | 4 | [07 spec](../../docs/phases/PHASE_07/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_07/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_07/CHECKLIST.md) | [Progress](../../docs/phases/PHASE_07/PROGRESS.md) |
+| 08 — Model Context Protocol | 07 | 5 | [08 spec](../../docs/phases/PHASE_08/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_08/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_08/CHECKLIST.md) | [Progress](../../docs/phases/PHASE_08/PROGRESS.md) |
+| 09 — AI agent workflows and human approval | 08 | 5 | [09 spec](../../docs/phases/PHASE_09/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_09/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_09/CHECKLIST.md) | [Progress](../../docs/phases/PHASE_09/PROGRESS.md) |
+| 10 — Frontend development | 09 | 6 | [10 spec](../../docs/phases/PHASE_10/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_10/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_10/CHECKLIST.md) | [Progress](../../docs/phases/PHASE_10/PROGRESS.md) |
+| 11 — Production readiness | 10 | 7 | [11 spec](../../docs/phases/PHASE_11/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_11/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_11/CHECKLIST.md) | [Progress](../../docs/phases/PHASE_11/PROGRESS.md) |
+| 12 — Deployment and portfolio | 11 | 6 | [12 spec](../../docs/phases/PHASE_12/SPECIFICATION.md) | [Plan](../../docs/phases/PHASE_12/EXECUTION_PLAN.md) | [Checklist](../../docs/phases/PHASE_12/CHECKLIST.md) | [Progress](../../docs/phases/PHASE_12/PROGRESS.md) |

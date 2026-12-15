@@ -1,0 +1,8 @@
+# Failure recovery
+- Inspect the first actionable failure, relevant stack trace or test report. Distinguish code defects, baseline failures, missing dependencies, configuration, permissions and flaky tests.
+- Record initial command/result. Attempt at most three distinct targeted repairs per failing task or gate per run, stopping earlier if blocked. Do not repeat unchanged commands hoping for success. Record attempts in progress/handoff; resuming without new evidence does not reset exhausted attempts.
+- Never suppress failing tests, relax invariants, bypass sandbox/approval, change applied migrations or reset databases to get green. Never discard user changes. Keep safe partial work for resume; log it.
+- Environment blocker (Docker/JDK/network/credentials/approval): record exact error, safe next step and unexecuted checks. Do not invent credentials or claim tests passed. Stop dependent work; request specific intervention only when needed.
+- If a regression invalidates prior verification, reopen the affected tasks and gates; preserve historical evidence. If prerequisite repair falls outside authorized scope, stop and ask to expand scope.
+- Stop on unresolved requirements, architectural change beyond scope, destructive action, conflicting concurrent edits, cancellation, persistent failure or context limit. Update the registered phase progress ledger, checklist, root summary and handoff whenever possible.
+- Resume with RESUME_EXECUTION.md after the blocker is addressed; inspect actual state, retry relevant gate, continue only if valid. Never automatically commit, push, reset, restart sessions or perform an unapproved action.

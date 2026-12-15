@@ -1,0 +1,4 @@
+# Execute Project
+Explicitly authorize all registered roadmap units in order (01.1, 01.2, 02–12). Read generic execution plan, registry index, root progress and handoff. Reconcile actual verified work; start earliest unverified phase, execute one task at a time, validate phase exit before advancing. Automatically continue successful tasks/phases within this scope. Stop at blocker, approval, context/usage/time limit or final phase gate; persist checkpoint. No paid cloud calls, public deployment, real bank data, destructive actions or auto push/commit. Local mandatory gates must actually pass. Report actual evidence, optional external checks and unresolved blockers.
+
+Use AGENTS.md and docs/execution/EXECUTION_PLAN.md, EXECUTION_MODES.md, QUALITY_GATES.md, FAILURE_RECOVERY.md and CONTEXT_MANAGEMENT.md as relevant. Keep final report concise.

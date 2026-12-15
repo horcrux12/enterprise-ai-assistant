@@ -6,6 +6,6 @@ Separate JPA entity and mapper. Selective @Getter/@Builder/@AllArgsConstructor/p
 ## API/logging
 Thin controllers, Jakarta validation, stable error codes, no raw SQL/stack traces. Parameterized SLF4J logs, @Slf4j when needed; no names, credentials or tokens in logs. Use allowlisted sort/filter and bounded pagination.
 ## Testing
-JUnit/Mockito for domain/application; ArchUnit for dependencies; Testcontainers PostgreSQL 16, MockMvc for integration. No H2 or development DB. Surefire *Test, Failsafe *IT. Bounded concurrency tests with latches/barriers, separate transactions. JaCoCo combined coverage; meaningful behavior over getter tests. Run targeted tests first, full verify at gate.
+JUnit/Mockito for domain/application; ArchUnit for dependencies; Testcontainers PostgreSQL 16, MockMvc for integration. No H2 or development DB. Surefire *Test, Failsafe *IT. Bounded concurrency tests with latches/barriers, separate transactions. JaCoCo combined coverage; meaningful behavior over getter tests. Run targeted tests first; task and batch integration gates still require their specified checks. Run full root verify at the phase gate.
 ## Efficiency
 Read only task references; targeted rg and Maven -q. Report short summaries, exact failed commands and blockers. Do not reread entire repo or run full builds repeatedly. Never sacrifice correctness/security.
