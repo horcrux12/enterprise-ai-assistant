@@ -77,4 +77,21 @@ sequenceDiagram
 
 Optimistic locking checks a version at write time and rejects stale updates. Pessimistic locking would hold database row locks while a client prepares a change, increasing contention for this low-contention profile workflow. The API also checks the client's `If-Match` version before applying domain behavior. No automatic retry overwrites a user's intended change.
 
-Each service owns its database; future cross-service customer identifiers are logical references, never cross-database foreign keys. Authentication, authorization, and external exposure are deferred.
+Each service owns its database; future cross-service customer identifiers are logical references, never cross-database foreign keys. Authentication, authorization, and external exposure are deferred. See [Customer service](customer-service.md) for the customer status lifecycle diagram.
+
+## Banking core services (Phase 02)
+
+`ms-account` and `ms-transaction` follow the same Clean Architecture layer separation (`domain`, `application`, `infrastructure`, `presentation`), `TransactionTemplate` boundaries, and isolated PostgreSQL databases (`account_db`, `transaction_db`).
+
+```mermaid
+flowchart LR
+  TXAPI[ms-transaction REST] -->|RestClient bounded timeout| ACCTAPI[ms-account REST]
+  ACCTAPI -->|RestClient bounded timeout| CUSTAPI[ms-customer REST]
+  CUSTAPI --> CUSTDB[(customer_db)]
+  ACCTAPI --> ACCTDB[(account_db)]
+  TXAPI --> TXDB[(transaction_db)]
+```
+
+- `ms-account` validates customer existence over HTTP (`CustomerLookupPort` -> `RestClientCustomerLookupAdapter`) with bounded connect/read timeouts and zero write retries, mapping missing customers to `404` and upstream outages to `503`.
+- `ms-transaction` exposes read-only query and per-currency summary endpoints (`/api/v1/transactions/**`), checks account existence and currency consistency via `AccountLookupPort` (`RestClientAccountLookupAdapter`), and invokes `AccountAccessPolicy` as the Phase 03 authorization hook.
+- Fixture writes in `ms-transaction` are restricted to `TransactionUseCases.importFixture` / `importFixtureBatch` and the developer-only `@Profile("local-fixture")` endpoint `/internal/fixtures/transactions/batch`.

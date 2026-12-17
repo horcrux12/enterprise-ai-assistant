@@ -28,4 +28,33 @@ curl -i -X POST http://localhost:8081/api/v1/customers \
   -d '{"fullName":"Synthetic Customer"}'
 ```
 
-The OpenAPI document is at `/v3/api-docs`, and Swagger UI is at `/swagger-ui/index.html`.
+The generated OpenAPI document at `/v3/api-docs` documents all seven customer endpoints, common error responses, and the `CustomerResponse`, `CustomerListResponse`, and `PaginationResponse` schemas. The customer schema represents the ID as a UUID, timestamps as date-times, and the optimistic lock version as an integer. Swagger UI is available at `/swagger-ui/index.html`.
+
+## Account API contract (`ms-account`, port `8082`)
+
+Base URL: `http://localhost:8082/api/v1/accounts`. OpenAPI: `/v3/api-docs`; Swagger UI: `/swagger-ui/index.html`.
+
+| Method | Path | Success | Common errors |
+|---|---|---:|---|
+| POST | `/api/v1/accounts` | 201 | 400, 404, 409, 422, 503 |
+| GET | `/api/v1/accounts/{id}` | 200 | 400, 404, 503 |
+| GET | `/api/v1/accounts` | 200 | 400, 503 |
+| POST | `/api/v1/accounts/{id}/close` | 200 | 400, 404, 409, 503 |
+
+- `POST /api/v1/accounts` accepts `{ "customerId": "<uuid>", "currency": "USD" }`, verifies customer existence in `ms-customer` (returning `404 CUSTOMER_NOT_FOUND` if absent or `503 SERVICE_UNAVAILABLE` if unreachable), and returns `201` with `Location` and `ETag`.
+- `GET /api/v1/accounts` supports `page` (0), `size` (20, max 100), `sort` (`openedAt,desc`; allowed: `openedAt`, `accountNumber`, `currency`, `status`), optional `customerId` and `status` (`OPEN` / `CLOSED`) filters, and ascending `id` tie-breaking.
+- `POST /api/v1/accounts/{id}/close` requires `If-Match: "<version>"`. Closed accounts cannot reopen or close twice (`409 ACCOUNT_STATE_CONFLICT`); stale versions return `409 CONCURRENT_MODIFICATION`.
+
+## Transaction API contract (`ms-transaction`, port `8083`)
+
+Base URL: `http://localhost:8083/api/v1/transactions`. OpenAPI: `/v3/api-docs`; Swagger UI: `/swagger-ui/index.html`. No public write endpoint is exposed (`POST /api/v1/transactions` returns `405 METHOD_NOT_ALLOWED`).
+
+| Method | Path | Success | Common errors |
+|---|---|---:|---|
+| GET | `/api/v1/transactions/{id}` | 200 | 400, 403, 404, 503 |
+| GET | `/api/v1/transactions` | 200 | 400, 403, 404, 503 |
+| GET | `/api/v1/transactions/summary` | 200 | 400, 403, 404, 503 |
+
+- `GET /api/v1/transactions` requires `accountId` and optional half-open UTC bounds `from` (inclusive) and `to` (exclusive), `page` (0), `size` (20, max 100), and `sort` (`occurredAt,desc`; allowed: `occurredAt`, `amount`, `externalRef`, `category`) with ascending `id` tie-breaking.
+- `GET /api/v1/transactions/summary` requires `accountId` and optional half-open UTC bounds `from`/`to`, returning exact `BigDecimal` per-currency `count`, `totalCredit`, `totalDebit`, and `netAmount` (or an empty `currencies` array when no rows match).
+- Both `list` and `summary` validate account existence via `ms-account` (`404 ACCOUNT_NOT_FOUND` or `503 SERVICE_UNAVAILABLE`) and invoke `AccountAccessPolicy` (`403 ACCESS_DENIED` hook for Phase 03).
