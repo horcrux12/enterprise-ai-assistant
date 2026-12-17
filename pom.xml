@@ -38,5 +38,9 @@
       </plugin>
     </plugins>
   </build>
-  <modules><module>services/ms-customer</module></modules>
+  <modules>
+    <module>services/ms-customer</module>
+    <module>services/ms-account</module>
+    <module>services/ms-transaction</module>
+  </modules>
 </project>

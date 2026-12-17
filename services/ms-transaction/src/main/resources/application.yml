@@ -1,0 +1,26 @@
+server:
+  address: ${TRANSACTION_BIND_ADDRESS:127.0.0.1}
+  port: ${TRANSACTION_PORT:8083}
+spring:
+  application:
+    name: ms-transaction
+  datasource:
+    url: ${TRANSACTION_DB_URL:jdbc:postgresql://localhost:5434/transaction_db}
+    username: ${TRANSACTION_DB_USER:transaction_app}
+    password: ${TRANSACTION_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+nexa:
+  account-service:
+    base-url: ${ACCOUNT_SERVICE_URL:http://127.0.0.1:8082}
+    connect-timeout: ${ACCOUNT_SERVICE_CONNECT_TIMEOUT:2s}
+    read-timeout: ${ACCOUNT_SERVICE_READ_TIMEOUT:3s}
