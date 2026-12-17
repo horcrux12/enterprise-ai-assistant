@@ -16,6 +16,7 @@ import com.nexabank.customer.presentation.response.CustomerResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.time.Clock;
@@ -36,6 +37,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @RestController
 @RequestMapping("/api/v1/customers")
+@Tag(name = "Customers", description = "Synthetic customer registration, query, update, and lifecycle endpoints")
 @RequiredArgsConstructor
 public class CustomerController {
     private final CustomerUseCases useCases;
@@ -61,7 +63,8 @@ public class CustomerController {
     @ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Customer found"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "VALIDATION_ERROR"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "CUSTOMER_NOT_FOUND")})
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "CUSTOMER_NOT_FOUND"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "503", description = "SERVICE_UNAVAILABLE")})
     public ResponseEntity<ApiResponse<CustomerResponse>> getById(@PathVariable UUID id) {
         var result = useCases.getById(id);
         return ResponseEntity.ok().eTag(etag(result.version()))
@@ -73,7 +76,8 @@ public class CustomerController {
     @ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Customer found"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "CUSTOMER_NOT_FOUND"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "422", description = "DOMAIN_VALIDATION_ERROR")})
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "422", description = "DOMAIN_VALIDATION_ERROR"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "503", description = "SERVICE_UNAVAILABLE")})
     public ResponseEntity<ApiResponse<CustomerResponse>> getByNumber(@PathVariable String customerNumber) {
         var result = useCases.getByNumber(customerNumber);
         return ResponseEntity.ok().eTag(etag(result.version()))
@@ -84,7 +88,8 @@ public class CustomerController {
     @Operation(summary = "List customers", description = "Allowed sort fields: createdAt, fullName, customerNumber, status")
     @ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Paged customers"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "VALIDATION_ERROR")})
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "VALIDATION_ERROR"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "503", description = "SERVICE_UNAVAILABLE")})
     public ApiResponse<CustomerListResponse> list(@RequestParam(defaultValue = "0") int page,
                                                   @RequestParam(defaultValue = "20") int size,
                                                   @Parameter(example = "createdAt,desc")
@@ -104,7 +109,8 @@ public class CustomerController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "VALIDATION_ERROR"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "CUSTOMER_NOT_FOUND"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "CONCURRENT_MODIFICATION"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "422", description = "DOMAIN_VALIDATION_ERROR")})
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "422", description = "DOMAIN_VALIDATION_ERROR"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "503", description = "SERVICE_UNAVAILABLE")})
     public ResponseEntity<ApiResponse<CustomerResponse>> update(@PathVariable UUID id,
             @RequestHeader(HttpHeaders.IF_MATCH) String ifMatch, @Valid @RequestBody UpdateCustomerRequest request) {
         var result = useCases.update(new UpdateCustomerCommand(id, request.fullName(), expectedVersion(ifMatch)));
@@ -116,8 +122,10 @@ public class CustomerController {
     @Operation(summary = "Deactivate customer", description = "Requires If-Match; returns 409 if stale or already inactive")
     @ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Customer inactive"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "VALIDATION_ERROR"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "CUSTOMER_NOT_FOUND"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "CUSTOMER_STATE_CONFLICT or CONCURRENT_MODIFICATION")})
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "CUSTOMER_STATE_CONFLICT or CONCURRENT_MODIFICATION"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "503", description = "SERVICE_UNAVAILABLE")})
     public ResponseEntity<ApiResponse<CustomerResponse>> deactivate(@PathVariable UUID id,
             @RequestHeader(HttpHeaders.IF_MATCH) String ifMatch) {
         var result = useCases.deactivate(new ChangeCustomerStatusCommand(id, expectedVersion(ifMatch)));
@@ -129,8 +137,10 @@ public class CustomerController {
     @Operation(summary = "Reactivate customer", description = "Requires If-Match; returns 409 if stale or already active")
     @ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Customer active"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "VALIDATION_ERROR"),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "CUSTOMER_NOT_FOUND"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "CUSTOMER_STATE_CONFLICT or CONCURRENT_MODIFICATION")})
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "409", description = "CUSTOMER_STATE_CONFLICT or CONCURRENT_MODIFICATION"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "503", description = "SERVICE_UNAVAILABLE")})
     public ResponseEntity<ApiResponse<CustomerResponse>> reactivate(@PathVariable UUID id,
             @RequestHeader(HttpHeaders.IF_MATCH) String ifMatch) {
         var result = useCases.reactivate(new ChangeCustomerStatusCommand(id, expectedVersion(ifMatch)));

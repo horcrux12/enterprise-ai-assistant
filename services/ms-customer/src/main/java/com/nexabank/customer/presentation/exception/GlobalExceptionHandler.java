@@ -18,6 +18,7 @@ import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.lang.NonNull;
 import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingRequestHeaderException;
@@ -94,7 +95,7 @@ public class GlobalExceptionHandler {
         return respond(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_SERVER_ERROR", "Internal server error", null);
     }
 
-    private <T> ResponseEntity<ApiResponse<T>> respond(HttpStatus status, String code, String message, T data) {
+    private <T> ResponseEntity<ApiResponse<T>> respond(@NonNull HttpStatus status, String code, String message, T data) {
         return ResponseEntity.status(status).body(ApiResponse.error(code, message, data, clock));
     }
 }

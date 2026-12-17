@@ -119,12 +119,36 @@ class CustomerIntegrationIT {
     }
 
     @Test
+    void tiedNamesUseAscendingIdAcrossPages() throws Exception {
+        String name = "Synthetic tie " + UUID.randomUUID();
+        var first = useCases.register(new RegisterCustomerCommand(name));
+        var second = useCases.register(new RegisterCustomerCommand(name));
+        var ids = java.util.stream.Stream.of(first.id().toString(), second.id().toString()).sorted().toList();
+        for (int page = 0; page < ids.size(); page++) {
+            mvc.perform(get("/api/v1/customers").param("fullName", name).param("status", "ACTIVE")
+                            .param("sort", "fullName,desc").param("size", "1").param("page", Integer.toString(page)))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.data.customers[0].id").value(ids.get(page)))
+                    .andExpect(jsonPath("$.data.pagination.totalElements").value(2));
+        }
+    }
+
+    @Test
     void healthAndOpenApiAreAvailableLocally() throws Exception {
         mvc.perform(get("/actuator/health")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"));
+        mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isOk());
         mvc.perform(get("/v3/api-docs")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.paths['/api/v1/customers'].post").exists())
-                .andExpect(jsonPath("$.paths['/api/v1/customers/{id}'].patch").exists());
+                .andExpect(jsonPath("$.paths['/api/v1/customers'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/customers/{id}'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/customers/{id}'].patch").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/customers/by-number/{customerNumber}'].get").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/customers/{id}/deactivate'].post").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/customers/{id}/reactivate'].post").exists())
+                .andExpect(jsonPath("$.components.schemas.CustomerResponse.properties.id.format").value("uuid"))
+                .andExpect(jsonPath("$.components.schemas.CustomerResponse.properties.version.format").value("int64"))
+                .andExpect(jsonPath("$.components.schemas.CustomerListResponse.properties.customers.type").value("array"))
+                .andExpect(jsonPath("$.components.schemas.PaginationResponse.properties.totalElements.type").value("integer"));
     }
 
     @Test
@@ -136,7 +160,7 @@ class CustomerIntegrationIT {
             List<Future<String>> futures = new ArrayList<>();
             for (int i = 0; i < count; i++) {
                 futures.add(executor.submit(() -> {
-                    start.await();
+                    assertTrue(start.await(10, TimeUnit.SECONDS));
                     return useCases.register(new RegisterCustomerCommand("Synthetic Concurrent")).customerNumber();
                 }));
             }
@@ -144,6 +168,9 @@ class CustomerIntegrationIT {
             var numbers = new HashSet<String>();
             for (var future : futures) numbers.add(future.get(60, TimeUnit.SECONDS));
             assertEquals(count, numbers.size());
+            for (String number : numbers) {
+                assertEquals(number, useCases.getByNumber(number).customerNumber());
+            }
             assertTrue(numbers.stream().allMatch(value -> value.matches("CUST-[0-9]{10}")));
         } finally {
             executor.shutdownNow();
@@ -174,22 +201,31 @@ class CustomerIntegrationIT {
     @Test
     void concurrentUpdatesRejectStaleVersionWithoutLostUpdate() throws Exception {
         var original = useCases.register(new RegisterCustomerCommand("Synthetic Original"));
-        var start = new CountDownLatch(1);
+        var bothRead = new CountDownLatch(2);
+        var transaction = new TransactionTemplate(transactionManager);
         var executor = Executors.newFixedThreadPool(2);
         try {
             List<Future<Boolean>> futures = new ArrayList<>();
             for (String name : List.of("Synthetic First", "Synthetic Second")) {
                 futures.add(executor.submit(() -> {
-                    start.await();
                     try {
-                        useCases.update(new UpdateCustomerCommand(original.id(), name, original.version()));
+                        transaction.executeWithoutResult(status -> {
+                            var snapshot = useCases.getById(original.id());
+                            bothRead.countDown();
+                            try {
+                                assertTrue(bothRead.await(10, TimeUnit.SECONDS), "Both transactions must read before writing");
+                            } catch (InterruptedException ex) {
+                                Thread.currentThread().interrupt();
+                                throw new IllegalStateException(ex);
+                            }
+                            useCases.update(new UpdateCustomerCommand(original.id(), name, snapshot.version()));
+                        });
                         return true;
                     } catch (ConcurrentCustomerModificationException | OptimisticLockingFailureException ex) {
                         return false;
                     }
                 }));
             }
-            start.countDown();
             int successes = 0;
             for (var future : futures) if (future.get(60, TimeUnit.SECONDS)) successes++;
             assertEquals(1, successes);

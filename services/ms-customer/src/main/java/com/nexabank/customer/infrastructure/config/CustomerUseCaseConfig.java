@@ -8,6 +8,7 @@ import com.nexabank.customer.infrastructure.transaction.TransactionalCustomerUse
 import java.time.Clock;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.lang.NonNull;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -18,7 +19,7 @@ public class CustomerUseCaseConfig {
 
     @Bean
     CustomerUseCases customerUseCases(CustomerRepository repository, CustomerNumberGenerator generator,
-                                     Clock clock, PlatformTransactionManager transactionManager) {
+                                     Clock clock, @NonNull  PlatformTransactionManager transactionManager) {
         TransactionTemplate write = new TransactionTemplate(transactionManager);
         TransactionTemplate read = new TransactionTemplate(transactionManager);
         read.setReadOnly(true);
