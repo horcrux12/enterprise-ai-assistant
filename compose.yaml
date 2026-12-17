@@ -14,6 +14,48 @@ services:
   #     interval: 5s
   #     timeout: 3s
   #     retries: 10
+  postgres-account:
+    image: postgres:16
+    profiles:
+      - banking-db
+    environment:
+      POSTGRES_DB: account_db
+      POSTGRES_USER: account_admin
+      POSTGRES_PASSWORD: ${ACCOUNT_DB_ADMIN_PASSWORD:?Set ACCOUNT_DB_ADMIN_PASSWORD in .env}
+      APP_DB_USER: ${ACCOUNT_DB_USER:-account_app}
+      APP_DB_PASSWORD: ${ACCOUNT_DB_PASSWORD:?Set ACCOUNT_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - account_data:/var/lib/postgresql/data
+      - ./infra/postgres/init-isolated-role.sh:/docker-entrypoint-initdb.d/01-init-isolated-role.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${ACCOUNT_DB_USER:-account_app} -d account_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  postgres-transaction:
+    image: postgres:16
+    profiles:
+      - banking-db
+    environment:
+      POSTGRES_DB: transaction_db
+      POSTGRES_USER: transaction_admin
+      POSTGRES_PASSWORD: ${TRANSACTION_DB_ADMIN_PASSWORD:?Set TRANSACTION_DB_ADMIN_PASSWORD in .env}
+      APP_DB_USER: ${TRANSACTION_DB_USER:-transaction_app}
+      APP_DB_PASSWORD: ${TRANSACTION_DB_PASSWORD:?Set TRANSACTION_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - transaction_data:/var/lib/postgresql/data
+      - ./infra/postgres/init-isolated-role.sh:/docker-entrypoint-initdb.d/01-init-isolated-role.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${TRANSACTION_DB_USER:-transaction_app} -d transaction_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   minio:
     image: coollabsio/minio:RELEASE.2025-04-22T22-12-26Z
     container_name: nexa-minio
@@ -33,4 +75,6 @@ services:
       - minio_data:/data
 volumes:
   # customer-data:
+  account_data:
+  transaction_data:
   minio_data:
