@@ -1,14 +1,36 @@
-# Persistent execution checkpoint (v3)
-Template only. Preserve existing live v2 checkpoint and history. Update after each task/gate or before stop. Root PROGRESS.md summarizes phase status; per-phase registered progress ledger contains task evidence (legacy Part 2 at root).
-- Mode / explicit authorized scope: Not started
-- Current phase / batch / task / gate: None
-- Last verified phase and task: None recorded
-- Next phase / task: 01.1 / P01-01-01 (subject to repository reconciliation)
-- UTC checkpoint time and Git HEAD/diff fingerprint: Not recorded
-- Pre-existing developer changes / partial changed paths: Not inspected
-- Latest command, exit, test counts, report paths: None
-- Outstanding mandatory checks / optional external checks: None recorded
-- Failed attempts and blocker: None recorded
-- Required intervention and next safe action: None recorded
-- Resume: use docs/prompts/RESUME_EXECUTION.md; reconcile actual files and test evidence against registered ledger and checklist.
-No secrets, real PII or sensitive raw logs. Never mark verified independently of evidence. If interrupted between updates, reconcile conservatively. No automatic scope expansion.
+# Persistent execution checkpoint
+
+- Authorized scope: Project Mode, 01.1, 01.2 and 02–12 in registry order. The earlier Part 3 request is superseded.
+- Checkpoint: 2026-12-15 22:45 UTC, HEAD 86f4e9d. Clean working tree at intake. Only the root progress summary, this handoff and the 01.1 ledger/checklist changed.
+- Resumed 2026-12-16 07:57 UTC; four prior checkpoint edits plus developer edits in CustomerUseCaseConfig.java and GlobalExceptionHandler.java. G1 and P01-01-02 verified. Current: P01-01-03 / G2, in progress.
+- G2 passed; phase 01.1 verified (24 tests and Actuator UP). Advanced to 01.2 / P01-02-01.
+- P01-02-01 verified. Current: P01-02-02 (domain invariants), G1 pending.
+- 2026-12-16 07:59 UTC: P01-02-02 verified. Host mvn -q -pl services/ms-customer -am test passed (17, including 5 domain tests); no framework imports. Sandbox Mockito attach failed; host retry succeeded. Next: P01-02-03.
+- 2026-12-16 07:59 UTC: P01-02-03 verified. Seven CustomerServiceTest cases passed, including fixed-clock registration with mocked ports. Existing RegisterCustomerUseCase provides the creation port; version retained by the customer aggregate. No Spring/JPA imports. Next: P01-02-04.
+- 2026-12-16 07:59 UTC: P01-02-04 verified. Mapper and entity reviewed: new entities have a null Long version, restore forwards version and both timestamps. CustomerIntegrationIT registration, lookups, lifecycle and stale writes passed in the current full build. Formal runtime check due at task 07. Next: P01-02-05.
+- 2026-12-16 07:59 UTC, HEAD 86f4e9d, P01-02-05: executed unchanged V1 SQL, inserted synthetic CUST-9999999999, then executed unchanged V2 SQL on disposable postgres:16 with tmpfs and no external network. psql exited 3: setval(10000000000) exceeds sequence maximum 9999999999. The ordinary upgrade from 42 passed in CustomerMigrationIT. Existing V2 is applied; a later migration cannot execute before this failure. No migrations or customer rows in the development database were modified.
+- Current: 01.2 / B02 / P01-02-05 blocked. Resolve the supported upgrade policy for an already exhausted V1 number space before advancing. Phase 01.2 G1 passed; G2 pending. No commit, push or external provider checks.
+- Authorized: prepare and test the exhausted V1 upgrade in isolation at P01-02-05. No development database upgrade.
+- 2026-12-16 08:13 UTC, 86f4e9d, P01-02-05: module mvn -q -f services/ms-customer/pom.xml verify exited 0 (17 Surefire, 8 Failsafe, zero failures/errors/skips). ExhaustedCustomerMigrationIT verified the guarded SQL, Flyway 11.7.2 recording and validation, schema dump parity, application restart, read/update and registration rejection on isolated PostgreSQL 16. CustomerMigrationIT verified the ordinary V1 upgrade. Reports: services/ms-customer/target/{surefire,failsafe}-reports. SQL executed via JDBC and Flyway via Java API; standalone CLI procedure documented. Development database untouched.
+- Special upgrade task complete. Next project task: P01-02-06; G2 pending. The initial targeted reactor invocation matched no tests in the parent; module-level verify executed the full suite.
+- Project Mode resumed at P01-02-06 on 86f4e9d. Prior documentation, upgrade artifacts and two developer annotations present at intake.
+- 2026-12-16 08:14 UTC: P01-02-06 verified. UTC Clock and transaction templates reviewed; writes enclose registration, reads marked read-only. Unchanged module verify: 17 unit and 8 integration tests passed. G2 passed. Next: P01-02-07.
+- 2026-12-16 08:14 UTC: P01-02-07 verified. CustomerIntegrationIT verified 201, Location, persisted GET by ID and number, malformed and invalid registration 400 on a fresh PostgreSQL 16 container. Task 04–06 runtime checks due here passed. Next: P01-02-08.
+- 2026-12-16 08:15 UTC: P01-02-08 verified. Full module verify passed (17 unit, 9 integration). Added equal-name pagination test for ascending UUID tie-break across pages. Kept documented data.customers and accepted ETag contract. Next: P01-02-09.
+- 2026-12-16 08:16 UTC: P01-02-09 verified. CustomerIntegrationIT passed (7 tests); two distinct transactions both read the original version before writing, only one committed. Existing HTTP stale-token test verified 409. Next: P01-02-10.
+- 2026-12-16 08:16 UTC: P01-02-10 verified. 21 Surefire tests passed including 4 MockMvc exception cases. PostgreSQL integration previously verified 400/404/409 responses, seven endpoints, bounded ordering and overlapping writes. G3 passed. Next: P01-02-11.
+- 2026-12-16 08:17 UTC: P01-02-11 verified. Full reactor verify passed, 21 unit and 9 IT, zero skipped. Eight concurrent registrations persisted distinct numbers; separate-transaction rollback, V1 ordinary and exhausted upgrades passed. Task 05 deferrals discharged. Next: P01-02-12.
+- 2026-12-16 08:17 UTC: P01-02-12 verified. Three ArchUnit tests passed. Combined JaCoCo sessions include unit and ITs; line coverage 214/229 overall (93.4%), 45/45 domain, 44/44 application. See target/site/jacoco. Next: P01-02-13.
+- 2026-12-16 22:22 UTC, HEAD 86f4e9d: Resumed Project Mode (01.2 / P01-02-13 & G4). Updated OpenAPI @Tag/@ApiResponses in CustomerController.java, expanded `/swagger-ui/index.html` and 7-endpoint `/v3/api-docs` assertions in CustomerIntegrationIT.java, tidied docs/api-contract.md and linked customer lifecycle in docs/architecture.md.
+- Verification: `mvn -q -pl services/ms-customer -am test` passed (21 Surefire: 7 CustomerServiceTest, 3 ArchitectureTest, 5 CustomerTest, 2 PostgresCustomerNumberGeneratorTest, 4 CustomerErrorResponseTest; 0 failures/errors/skips).
+- Blocked at P01-02-13 / G4: `mvn -q -pl services/ms-customer -am verify` failed (exit 1; 3 IT suite setup errors in CustomerIntegrationIT, CustomerMigrationIT, ExhaustedCustomerMigrationIT) because `systemctl is-active docker` is `inactive` and `/var/run/docker.sock` does not exist. Unexecuted after edits: Failsafe ITs, combined JaCoCo report regeneration, and P01-02-14 / G5 (`mvn clean verify` + local smoke).
+- 2026-12-16 22:24 UTC, HEAD 86f4e9d: P01-02-13 / G4 verified on host (`mvn -q -pl services/ms-customer -am verify` exit 0: 21 Surefire, 9 Failsafe, 0 failures/errors/skipped). OpenAPI 7 endpoints + schemas and `/swagger-ui/index.html` verified; combined JaCoCo 215/230 lines (93.48%), domain 45/45 (100.0%), application 44/44 (100.0%). Current: P01-02-14 / G5 (in progress).
+- 2026-12-16 23:08 UTC, HEAD 86f4e9d: P01-02-14 / G5 verified (`mvn -q clean verify` exit 0: 21 Surefire, 9 Failsafe, 0 skips/failures; JaCoCo 214/229 lines = 93.45%; local Actuator UP, /v3/api-docs, /swagger-ui/index.html, and /api/v1/customers HTTP 200 smoke passed; process stopped). Phase 01.2 verified. Advancing to Phase 02 / P02-01.
+- 2026-12-16 23:30 UTC, HEAD 86f4e9d: P02-01 verified (`ms-account` & `ms-transaction` scaffolds, Flyway V1 schemas, Compose `banking-db` profile, least-privilege role script; `AccountMigrationIT` 1/1, `TransactionMigrationIT` 1/1). Advancing to P02-02 (G1 due at boundary).
+- 2026-12-16 23:34 UTC, HEAD 86f4e9d: P02-02 / G1 verified (`ms-account` Surefire 8/8, Failsafe 3/3, `ms-transaction` Failsafe 1/1; 0 failures/errors/skipped). Advancing to P02-03.
+- 2026-12-16 23:38 UTC, HEAD 86f4e9d: P02-03 verified (`ms-account` Surefire 21/21, Failsafe 4/4; 0 failures/errors/skipped). Advancing to P02-04 (G2 due at boundary).
+- 2026-12-17 01:36 UTC, HEAD 86f4e9d: P02-04 / G2 verified (`ms-account` Surefire 21/21, Failsafe 4/4; `ms-transaction` Surefire 6/6, Failsafe 2/2; 0 failures/errors/skipped). Advancing to P02-05.
+- 2026-12-17 01:38 UTC, HEAD 86f4e9d: P02-05 verified (`ms-transaction` Surefire 17/17, Failsafe 4/4; 0 failures/errors/skipped). Advancing to P02-06 (G3 due at boundary).
+- 2026-12-17 01:48 UTC, HEAD 86f4e9d: P02-06 / G3 verified (`tools/synthetic-data` 3/3 unit tests, `ms-transaction` Surefire 17/17 & Failsafe 5/5, 2-run isolated PostgreSQL 16 small dataset 100/150/10k parity + idempotent re-run + live 503 checks passed). Advancing to P02-07 (G4 / Phase 02 final gate).
+- 2026-12-17 01:52 UTC, HEAD 86f4e9d: P02-07 / G4 verified (`mvn -q clean verify` exit 0: 59 Surefire, 18 Failsafe, 0 failures/errors/skipped; JaCoCo line coverage: `ms-customer` 214/229 = 93.45%, `ms-account` 250/279 = 89.61%, `ms-transaction` 386/426 = 90.61%; Compose `banking-db` cross-service smoke + OpenAPI/Swagger + fixture seeding passed). Phase 02 Verified (`docs/phases/PHASE_02/PROGRESS.md`).
+- Next eligible target in Project Mode: Phase `03` (`Security and API Gateway`) / `P03-01`. Paused cleanly at Phase 02 exit gate boundary to keep context bounded; resume via `docs/prompts/RESUME_EXECUTION.md`.
