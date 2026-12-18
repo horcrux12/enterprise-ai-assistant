@@ -22,3 +22,7 @@ This file is a live checklist. Preserve existing marks at upgrade; mark only aga
 - [x] G2 (B02) verified.
 - [x] G3 (B03) verified.
 - [x] G4 (B04) verified.
+
+## Configuration follow-up
+
+- [x] Verify the optional `ms-account` `.env` import, environment precedence, Git ignore rules, and module unit tests. See the phase ledger.

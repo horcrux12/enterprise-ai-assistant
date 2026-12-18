@@ -2,6 +2,8 @@ server:
   address: ${TRANSACTION_BIND_ADDRESS:127.0.0.1}
   port: ${TRANSACTION_PORT:8083}
 spring:
+  config:
+    import: "optional:file:./.env[.properties]"
   application:
     name: ms-transaction
   datasource:

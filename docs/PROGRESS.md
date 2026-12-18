@@ -5,7 +5,7 @@ Template: merge, do not overwrite existing live progress. All rows below represe
 |---|---|---|
 | 01.1 | Verified | [Foundation ledger](phases/PHASE_01_1/PROGRESS.md) |
 | 01.2 | Verified | G1–G5 passed; mvn clean verify (21 unit + 9 IT), JaCoCo 93.45% (214/229), local Actuator UP & Swagger smoke passed |
-| 02 | Verified | [Phase 02 ledger](phases/PHASE_02/PROGRESS.md) — G1–G4 passed; `mvn clean verify` (59 Surefire, 18 Failsafe), Compose smoke & JaCoCo (93.45% / 89.61% / 90.61%) |
+| 02 | Verified | [Phase 02 ledger](phases/PHASE_02/PROGRESS.md) — G1–G4 passed; `mvn clean verify` (59 Surefire, 18 Failsafe), Compose smoke & JaCoCo (93.45% / 89.61% / 90.61%). Follow-up verified the `ms-account` `.env` import and 21 unit tests. |
 | 03 | Pending | — |
 | 04 | Pending | — |
 | 05 | Pending | — |
