@@ -1,0 +1,506 @@
+{
+  "info": {
+    "_postman_id": "a7b6c5d4-1122-4334-8556-778899aabb01",
+    "name": "Nexa Bank — Core Services",
+    "description": "Local development Postman Collection (v2.1) for ms-customer (8081), ms-account (8082), and ms-transaction (8083). Uses synthetic data only and chains IDs/ETags automatically via collection test scripts.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "customerBaseUrl", "value": "http://127.0.0.1:8081", "type": "string" },
+    { "key": "accountBaseUrl", "value": "http://127.0.0.1:8082", "type": "string" },
+    { "key": "transactionBaseUrl", "value": "http://127.0.0.1:8083", "type": "string" },
+    { "key": "customerId", "value": "", "type": "string" },
+    { "key": "customerNumber", "value": "", "type": "string" },
+    { "key": "customerEtag", "value": "\"0\"", "type": "string" },
+    { "key": "accountId", "value": "", "type": "string" },
+    { "key": "accountNumber", "value": "", "type": "string" },
+    { "key": "accountEtag", "value": "\"0\"", "type": "string" },
+    { "key": "transactionId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "ms-customer (8081)",
+      "description": "Customer registration, query, profile update, and lifecycle endpoints.",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerBaseUrl}}/actuator/health",
+              "host": ["{{customerBaseUrl}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "OpenAPI Spec",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerBaseUrl}}/v3/api-docs",
+              "host": ["{{customerBaseUrl}}"],
+              "path": ["v3", "api-docs"]
+            }
+          }
+        },
+        {
+          "name": "Register Customer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data) {",
+                  "    pm.collectionVariables.set('customerId', json.data.id);",
+                  "    pm.collectionVariables.set('customerNumber', json.data.customerNumber);",
+                  "  }",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  if (etag) pm.collectionVariables.set('customerEtag', etag);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Synthetic Customer\"\n}"
+            },
+            "url": {
+              "raw": "{{customerBaseUrl}}/api/v1/customers",
+              "host": ["{{customerBaseUrl}}"],
+              "path": ["api", "v1", "customers"]
+            }
+          }
+        },
+        {
+          "name": "Get Customer by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  if (etag) pm.collectionVariables.set('customerEtag', etag);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerBaseUrl}}/api/v1/customers/{{customerId}}",
+              "host": ["{{customerBaseUrl}}"],
+              "path": ["api", "v1", "customers", "{{customerId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Customer by Number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data) pm.collectionVariables.set('customerId', json.data.id);",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  if (etag) pm.collectionVariables.set('customerEtag', etag);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerBaseUrl}}/api/v1/customers/by-number/{{customerNumber}}",
+              "host": ["{{customerBaseUrl}}"],
+              "path": ["api", "v1", "customers", "by-number", "{{customerNumber}}"]
+            }
+          }
+        },
+        {
+          "name": "List Customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerBaseUrl}}/api/v1/customers?page=0&size=20&sort=createdAt,desc",
+              "host": ["{{customerBaseUrl}}"],
+              "path": ["api", "v1", "customers"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" },
+                { "key": "sort", "value": "createdAt,desc", "description": "Allowed: createdAt, fullName, customerNumber, status" },
+                { "key": "fullName", "value": "Synthetic", "disabled": true },
+                { "key": "customerNumber", "value": "{{customerNumber}}", "disabled": true },
+                { "key": "status", "value": "ACTIVE", "description": "ACTIVE or INACTIVE", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rename Customer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  if (etag) pm.collectionVariables.set('customerEtag', etag);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "If-Match", "value": "{{customerEtag}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Renamed Synthetic Customer\"\n}"
+            },
+            "url": {
+              "raw": "{{customerBaseUrl}}/api/v1/customers/{{customerId}}",
+              "host": ["{{customerBaseUrl}}"],
+              "path": ["api", "v1", "customers", "{{customerId}}"]
+            }
+          }
+        },
+        {
+          "name": "Deactivate Customer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  if (etag) pm.collectionVariables.set('customerEtag', etag);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "If-Match", "value": "{{customerEtag}}" }
+            ],
+            "url": {
+              "raw": "{{customerBaseUrl}}/api/v1/customers/{{customerId}}/deactivate",
+              "host": ["{{customerBaseUrl}}"],
+              "path": ["api", "v1", "customers", "{{customerId}}", "deactivate"]
+            }
+          }
+        },
+        {
+          "name": "Reactivate Customer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  if (etag) pm.collectionVariables.set('customerEtag', etag);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "If-Match", "value": "{{customerEtag}}" }
+            ],
+            "url": {
+              "raw": "{{customerBaseUrl}}/api/v1/customers/{{customerId}}/reactivate",
+              "host": ["{{customerBaseUrl}}"],
+              "path": ["api", "v1", "customers", "{{customerId}}", "reactivate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ms-account (8082)",
+      "description": "Synthetic account creation, lookup, listing, and closure endpoints.",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{accountBaseUrl}}/actuator/health",
+              "host": ["{{accountBaseUrl}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "OpenAPI Spec",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{accountBaseUrl}}/v3/api-docs",
+              "host": ["{{accountBaseUrl}}"],
+              "path": ["v3", "api-docs"]
+            }
+          }
+        },
+        {
+          "name": "Open Account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data) {",
+                  "    pm.collectionVariables.set('accountId', json.data.id);",
+                  "    pm.collectionVariables.set('accountNumber', json.data.accountNumber);",
+                  "  }",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  if (etag) pm.collectionVariables.set('accountEtag', etag);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"{{customerId}}\",\n  \"currency\": \"USD\"\n}"
+            },
+            "url": {
+              "raw": "{{accountBaseUrl}}/api/v1/accounts",
+              "host": ["{{accountBaseUrl}}"],
+              "path": ["api", "v1", "accounts"]
+            }
+          }
+        },
+        {
+          "name": "Get Account by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  if (etag) pm.collectionVariables.set('accountEtag', etag);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{accountBaseUrl}}/api/v1/accounts/{{accountId}}",
+              "host": ["{{accountBaseUrl}}"],
+              "path": ["api", "v1", "accounts", "{{accountId}}"]
+            }
+          }
+        },
+        {
+          "name": "List Accounts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{accountBaseUrl}}/api/v1/accounts?page=0&size=20&sort=openedAt,desc&customerId={{customerId}}",
+              "host": ["{{accountBaseUrl}}"],
+              "path": ["api", "v1", "accounts"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" },
+                { "key": "sort", "value": "openedAt,desc", "description": "Allowed: openedAt, accountNumber, currency, status" },
+                { "key": "customerId", "value": "{{customerId}}" },
+                { "key": "status", "value": "OPEN", "description": "OPEN or CLOSED", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Close Account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const etag = pm.response.headers.get('ETag');",
+                  "  if (etag) pm.collectionVariables.set('accountEtag', etag);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "If-Match", "value": "{{accountEtag}}" }
+            ],
+            "url": {
+              "raw": "{{accountBaseUrl}}/api/v1/accounts/{{accountId}}/close",
+              "host": ["{{accountBaseUrl}}"],
+              "path": ["api", "v1", "accounts", "{{accountId}}", "close"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ms-transaction (8083)",
+      "description": "Read-only transaction history and per-currency summary endpoints, plus local-fixture batch seed helper.",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{transactionBaseUrl}}/actuator/health",
+              "host": ["{{transactionBaseUrl}}"],
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "OpenAPI Spec",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{transactionBaseUrl}}/v3/api-docs",
+              "host": ["{{transactionBaseUrl}}"],
+              "path": ["v3", "api-docs"]
+            }
+          }
+        },
+        {
+          "name": "Import Fixture Batch (local-fixture profile only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"accountId\": \"{{accountId}}\",\n      \"externalRef\": \"SYNTH-PM-0001\",\n      \"direction\": \"CREDIT\",\n      \"amount\": 250.50,\n      \"currency\": \"USD\",\n      \"occurredAt\": \"2026-03-01T10:00:00Z\",\n      \"category\": \"SALARY\"\n    },\n    {\n      \"accountId\": \"{{accountId}}\",\n      \"externalRef\": \"SYNTH-PM-0002\",\n      \"direction\": \"DEBIT\",\n      \"amount\": 45.25,\n      \"currency\": \"USD\",\n      \"occurredAt\": \"2026-03-02T14:30:00Z\",\n      \"category\": \"GROCERIES\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{transactionBaseUrl}}/internal/fixtures/transactions/batch",
+              "host": ["{{transactionBaseUrl}}"],
+              "path": ["internal", "fixtures", "transactions", "batch"]
+            },
+            "description": "Developer-only endpoint. Requires starting ms-transaction with --spring.profiles.active=local-fixture."
+          }
+        },
+        {
+          "name": "List Transactions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data.transactions && json.data.transactions.length > 0) {",
+                  "    pm.collectionVariables.set('transactionId', json.data.transactions[0].id);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{transactionBaseUrl}}/api/v1/transactions?accountId={{accountId}}&from=2026-01-01T00:00:00Z&to=2026-12-31T23:59:59Z&page=0&size=20&sort=occurredAt,desc",
+              "host": ["{{transactionBaseUrl}}"],
+              "path": ["api", "v1", "transactions"],
+              "query": [
+                { "key": "accountId", "value": "{{accountId}}" },
+                { "key": "from", "value": "2026-01-01T00:00:00Z", "description": "Inclusive UTC ISO-8601 start" },
+                { "key": "to", "value": "2026-12-31T23:59:59Z", "description": "Exclusive UTC ISO-8601 end" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" },
+                { "key": "sort", "value": "occurredAt,desc", "description": "Allowed: occurredAt, amount, externalRef, category" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Transaction by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{transactionBaseUrl}}/api/v1/transactions/{{transactionId}}",
+              "host": ["{{transactionBaseUrl}}"],
+              "path": ["api", "v1", "transactions", "{{transactionId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Transaction Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{transactionBaseUrl}}/api/v1/transactions/summary?accountId={{accountId}}&from=2026-01-01T00:00:00Z&to=2026-12-31T23:59:59Z",
+              "host": ["{{transactionBaseUrl}}"],
+              "path": ["api", "v1", "transactions", "summary"],
+              "query": [
+                { "key": "accountId", "value": "{{accountId}}" },
+                { "key": "from", "value": "2026-01-01T00:00:00Z", "description": "Inclusive UTC ISO-8601 start" },
+                { "key": "to", "value": "2026-12-31T23:59:59Z", "description": "Exclusive UTC ISO-8601 end" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
